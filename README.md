@@ -1,6 +1,6 @@
 <!-- regenerate: on (set to off if you edit this file) -->
 
-# Domain variant support for EPP
+# Same entity support for EPP
 
 This is the working area for the WG Internet-Draft, "Same Entity Set Support for EPP".
 
