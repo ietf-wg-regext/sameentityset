@@ -175,12 +175,12 @@ https://docs.google.com/document/d/1WR00oB43XZCDqD0zvRvRajuWAq_9wQ3c0RrFKlGC3So/
 # Terms
 
 Allocated Member: A domain that has been created in the registry, and
-which is related to an existing Primary Domain according to a 
+which is related to an existing Primary Domain according to a
 registry-defined policy.
 
 Allocatable Member: A domain that has not been allocated and exists at
 least conceptually in a Same Entity Set because it is related to the
-aforementioned set's Primary Domain, according to a registry-defined 
+aforementioned set's Primary Domain, according to a registry-defined
 policy.
 
 Activated Member: An Allocated Member domain that is in the DNS. For
@@ -257,6 +257,11 @@ not be able to fully understand the reason for the rejection.
 A registry that does not support Same Entity Sets will behave
 according to the EPP standard when interacting with a registrar that
 supports Same Entity Sets.
+
+In particular a registrar not using this extension will not
+accidentally be able to allocate a second member within a Same
+Entity set, nor will they be able to transfer-in a set with more
+than one allocated member.
 
 ## Same Entity Management
 
@@ -376,12 +381,13 @@ server responses depend on this distinction. The sever needs to
 ensure that same entity agnostic clients can operate normally
 without accidentally activating any related domains in a same entity set.
 They still can register a single primary domain in any same entity set
-as the server will need to ensure all related domains are unavailable 
+as the server will need to ensure all related domains are unavailable
 to different entities.
 
-The disctinction MAY be done by storing out-of-band information 
-about the client. Alternatively, the server MAY also ascertain this
-information during the EPP login command.
+The distinction is done by the server during the EPP login command.
+Clients that supply this extension are considered to be same entity
+aware, while clients omitting this extension are considered same
+entity agnostic.
 
 
 ## EPP &lt;check&gt; command
@@ -410,7 +416,7 @@ Exempted member, the server's response:
 &lt;var:chkData&gt; element.
 
 * The &lt;fee:chkData&gt; element MUST contain a &lt;var:cd&gt;
-(check data) element for each object referenced in the 
+(check data) element for each object referenced in the
 client &lt;check&gt; command.
 
 * Each &lt;var:cd&gt; element MUST contain the following child
@@ -532,7 +538,7 @@ When the server receives an &lt;info&gt; command from a same entity
 aware client and the target domain is or could be a member of a Same
 Entity Set, if that Same Entity Set has at least one Allocated or
 Exempted member, the server's response MUST contain an
-&lt;extension&gt element, which MUST contain a child
+&lt;extension&gt; element, which MUST contain a child
 &lt;var:infData&gt; element with the following child elements:
 
 * A &lt;var:primary&gt; element containing a &lt;var:name&gt; element
@@ -624,7 +630,8 @@ agnostic client and the target domain is or could be a member of a
 Same Entity Set, if that Same Entity Set has exactly one Allocated or
 any number of Exempted members the transfer request is acted upon
 according to the standard. If the target domain has a status of Exempted,
-it retains that status.
+it retains that status and no other Exempted members are affected by
+this transfer.
 
 When the server receives a &lt;transfer&gt; command from a same entity
 agnostic client and the target domain is or could be a member of a
@@ -634,7 +641,8 @@ status prohibits operation".
 
 When the server receives a &lt;transfer&gt; command from a same entity
 aware client and the target domain is or could be a member of a Same
-Entity Set, the request must include an &lt;extension&gt; element with
+Entity Set, if the Same Entity Set has more than one Allocated member,
+the request must include an &lt;extension&gt; element with
 a &lt;var:primary&gt; element matching the Primary Domain, including
 if the Primary Domain is the target domain. If the extension is not
 present, the transfer request MUST be denied using '2003 "Required
@@ -662,11 +670,12 @@ domain, the server's response MUST contain an &lt;extension&gt;
 element with the following child elements:
 
 * A &lt;var:primary&gt; element matching the Primary Domain of each
-registry's Same Entity Set with at least one Allocated domain; one 
+registry's Same Entity Set with at least one Allocated domain; one
 of those MAY match the target domain.
 
-* A list of all Allocated members of all registry's Same Entity Set 
+* A list of all Allocated members of all registry's Same Entity Set
 of the target domain.
+
 
 Example &lt;transfer&gt; request when transferring a Same Entity Set:
 
@@ -676,7 +685,7 @@ C: <epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
 C:   <command>
 C:     <transfer op="request">
 C:       <transfer xmlns="urn:ietf:params:xml:ns:domain-1.0">
-C:         <name>example.com</name>
+C:         <name>examplev1.com</name>
 C:         <authInfo>
 C:           <pw>secret</pw>
 C:         </authInfo>
@@ -803,7 +812,9 @@ appropriate.
 
 * If the target domain does not exist and any other member of the
 Same Entity Set is Allocated or Exempted, the command MUST be rejected
-and indicate that it is an inappropriate use of the command.
+and indicate that it is an inappropriate use of the command by using
+2305 "Object status prohibits operation" (The domain is an
+Allocatable member).
 
 * If the target domain does not exist and no other member of the Same
 Entity Set is Allocated or Exempted, the &lt;create&gt; command MUST
@@ -811,7 +822,7 @@ proceed according to the EPP standard with the server implicitly
 noting to itself the existence of all other members of the Same Entity
 Set and setting their status value as prescribed by registry policy.
 
-The EPP &lt;create&gt; command may have five new errors, as described
+The EPP &lt;create&gt; command may have seven new errors, as described
 in the &lt;check&gt; section above.
 
 __TODO__: check alignment of the new error codes
@@ -829,20 +840,15 @@ Set. It is extended to cover three new tasks:
 * Deactivating an activated domain in an existing Same Entity Set.
 
 * Converting an Exempted Domain into a Primary Domain and
-optionally converting other Exempted Domains that are eligible to be
+converting all other Exempted Domains that are eligible to be
 in the Same Entity Set of the stated Primary Domain to be activated
 domains of the Same Entity Set.
-
-This extended &lt;update&gt; command is not valid for use by a same
-entity agnostic client. Any such use by a same entity agnostic client
-MUST be rejected and indicate it is an inappropriate use of the
-command.
 
 A same entity agnostic client MUST only use the standard defined
 &lt;update&gt; command and the server MUST only respond as defined by
 the standard.
 
-The rest of this section specifies behavior when servers and same 
+The rest of this section specifies behavior when servers and same
 entity aware clients are interacting and describes the three new tasks.
 
 When the target domain of the update command is any member of a Same
@@ -850,7 +856,7 @@ Entity Set, including the Primary Domain of the Same Entity Set, the
 client MUST include an &lt;extension&gt; element that MUST include at
 least the &lt;var:primary&gt; child element indicating the Primary
 Domain of the corresponding Same Entity Set, including when the target
-domain is or intended to be the Primary Domain. The extension MAY
+domain is or is intended to be the Primary Domain. The extension MAY
 include additional elements as indicated below to provision a new
 task. If the extension is not present, the command MUST be rejected and
 indicate that a required parameter is missing.
@@ -975,11 +981,11 @@ the extension MUST match.
 
 * The target domain MUST have the status of Exempted.
 
-* If there exist multiple Exempted domains that would ordinarily be
-members of the Same Entity Set, they MUST all have the same Registrar
-of Record, it MUST match the update requesting registrar, and the
-extension MUST include a list of all Exempted domains, including the
-Primary Domain, that MUST match the list maintained by the registry.
+* By definition there must be at least two Exempted domains that would
+ordinarily be members of the Same Entity Set, they MUST all have the
+same Registrar of Record, it MUST match the update requesting registrar,
+and the extension MUST include a list of all Exempted domains, including
+the new Primary Domain, that MUST match the list maintained by the registry.
 
 If the update command is valid as indicated above, the server MUST
 change the status of the indicated domains from Exempted to Allocated,
@@ -993,12 +999,13 @@ status changed from Exempted to Allocated.
 
 When the server receives a &lt;delete&gt; command from a same entity
 agnostic client and the domain is the single domain the same
-entity set, the server MUST respond as defined by the standard.
-The set is disolved and all domains are again available for registration.
+entity set or all domains in the set are Exempted, the server MUST
+respond as defined by the standard.
+The set is dissolved and all domains are again available for registration.
 Note that a registration of any of those domains will again create
-a same entity set containin the exact same members as before. Should
+a same entity set containing the exact same members as before. Should
 the to be deleted domain's same entity set contain at least one other
-related domain, the command MUST be denied using 2305 "Object
+related non-Exempted domain, the command MUST be denied using 2305 "Object
 status prohibits operation".
 
 The rest of this section specifies behavior when servers and same
@@ -1022,7 +1029,10 @@ The delete command is extended such that all Allocated members of the
 Same Entity Set defined by the Primary Domain MUST all be deleted at
 once. If it is not possible for any member of the Same Entity Set to
 be deleted for any reason, the delete command MUST fail, leaving all
-members of the Same Entity Set intact.
+members of the Same Entity Set intact. The server policy MAY require
+the Primary domain to be the only one left in the Same Entity Set,
+i.e., all other allocated members must have been deactivated using
+the &lt;update&gt; command first.
 
 If the delete command is successful, the response MUST include the
 extension element which MUST include both an indication of the Primary
@@ -1058,7 +1068,7 @@ The following additional result codes are defined:
 23x2: Change impossible because something is not a related domain.
 
 This error code is used when a change presupposes that two domains
-belong to the same related domain group, but the EPP server's 
+belong to the same related domain group, but the EPP server's
 implementation disagrees.
 
 23x3: Change impossible due to invalid primary domain
