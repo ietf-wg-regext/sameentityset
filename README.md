@@ -1,19 +1,19 @@
 <!-- regenerate: on (set to off if you edit this file) -->
 
-# Domain variant support for EPP
+# Same entity support for EPP
 
-This is the working area for the individual Internet-Draft, "Domain variant support for EPP".
+This is the working area for the WG Internet-Draft, "Same Entity Set Support for EPP".
 
-* [Editor's Copy](https://arnt.github.io/regext-epp-variants/#go.draft-galvin-regext-epp-variants.html)
-* [Datatracker Page](https://datatracker.ietf.org/doc/draft-galvin-regext-epp-variants)
-* [Individual Draft](https://datatracker.ietf.org/doc/html/draft-galvin-regext-epp-variants)
-* [Compare Editor's Copy to Individual Draft](https://arnt.github.io/regext-epp-variants/#go.draft-galvin-regext-epp-variants.diff)
+* [Editor's Copy](https://ietf-wg-regext.github.io/sameentityset/#go.draft-ietf-regext-epp-same-entity.html)
+* [Datatracker Page](https://datatracker.ietf.org/doc/draft-ietf-regext-epp-same-entity)
+* [Individual Draft](https://datatracker.ietf.org/doc/html/draft-ietf-regext-epp-same-entity)
+* [Compare Editor's Copy to Individual Draft](https://ietf-wg-regext.github.io/sameentityset/#go.draft-ietf-regext-epp-same-entity.diff)
 
 
 ## Contributing
 
 See the
-[guidelines for contributions](https://github.com/arnt/regext-epp-variants/blob/main/CONTRIBUTING.md).
+[guidelines for contributions](https://github.com/ietf-wg-regext/sameentityset/blob/main/CONTRIBUTING.md).
 
 Contributions can be made by creating pull requests.
 The GitHub interface supports creating pull requests using the Edit (✏) button.
