@@ -5,8 +5,8 @@
 regext                                                         J. Galvin
 Internet-Draft                                          Identity Digital
 Intended status: Standards Track                              M. Bauland
-Expires: 8 January 2027              Knipp Medien und Kommunikation GmbH
-                                                             7 July 2026
+Expires: 7 June 2027                 Knipp Medien und Kommunikation GmbH
+                                                         4 December 2026
 
 
                     Same Entity Set Support for EPP
@@ -48,7 +48,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 8 January 2027.
+   This Internet-Draft will expire on 7 June 2027.
 
 Copyright Notice
 
@@ -120,7 +120,7 @@ Table of Contents
    policy that is shared with registrars that defines the
    characteristic(s) that make the members of the set equivalent and the
    options that are relevant to the members of the set.  This policy and
-   the method by which it is shared is outside the scope of this
+   the method by which it is shared are outside the scope of this
    specification.
 
    This document exemplifies the use of three types of options that may
@@ -222,11 +222,11 @@ Table of Contents
 
    Allocated Member: A domain that has been created in the registry, and
    which is related to an existing Primary Domain according to a
-   registry defined policy.
+   registry-defined policy.
 
    Allocatable Member: A domain that has not been allocated and exists
    at least conceptually in a Same Entity Set because it is related to
-   the aforementioned set's Primary Domain according to a registry
+   the aforementioned set's Primary Domain, according to a registry-
    defined policy.
 
    Activated Member: An Allocated Member domain that is in the DNS.  For
@@ -237,7 +237,7 @@ Table of Contents
    This is common when a domain is an IDN and the members of a set are
    created according to Label Generation Rules.
 
-   Exempted domain: A preexisting domain that exists as a stand-alone
+   Exempted domain: A preexisting domain that existed as a stand-alone
    domain prior to the introduction of support for this extension and
    would be part of a set if it were created or allocated now.  Exempted
    domains may exist with any registrant at any registrar.  The
@@ -291,16 +291,22 @@ Table of Contents
 
 4.1.  Backwards Compatibility
 
-   Support for Same Entity Sets is optional and therefore it is REQUIRED
-   that a registry supporting Same Entity Sets MUST be backwards
-   compatible with a registrar that does not support Same Entity Sets.
-   Backwards compatibility is REQUIRED to mean that a registrar will
-   receive a response that is fail-safe including when the registrar may
-   not be able to fully understand the reason for the rejection.
+   Support for Same Entity Sets is optional, and therefore it is
+   REQUIRED that a registry supporting Same Entity Sets MUST be
+   backwards compatible with a registrar that does not support Same
+   Entity Sets.  Backwards compatibility is REQUIRED to mean that a
+   registrar will receive a response that is fail-safe, including when
+   the registrar may not be able to fully understand the reason for the
+   rejection.
 
    A registry that does not support Same Entity Sets will behave
    according to the EPP standard when interacting with a registrar that
    supports Same Entity Sets.
+
+   In particular a registrar not using this extension will not
+   accidentally be able to allocate a second member within a Same Entity
+   set, nor will they be able to transfer-in a set with more than one
+   allocated member.
 
 4.2.  Same Entity Management
 
@@ -335,7 +341,7 @@ Table of Contents
    The following technical principles have guided the development of
    this extension and established operational requirements.
 
-   *  The members of a Same Entity Set are defined by registry policy
+   *  The members of a Same Entity Set are defined by registry policy,
       and that policy must be agreed by both the registry and the
       registrar.  The establishment of this policy and the method by
       which the parties agree is outside the scope of this
@@ -347,10 +353,10 @@ Table of Contents
          have the advantage that there is a relatively formal process
          for defining the eligible members of a set.  However, some
          Latin characters with diacritic marks are not considered
-         variants of Latin characters without diacritic marks and yet
+         variants of Latin characters without diacritic marks, and yet
          there are circumstances when it is desirable for them to be
-         considered equivalent.  As a result this extension presumes the
-         existence of a set and deems outside its scope the actual
+         considered equivalent.  As a result, this extension presumes
+         the existence of a set and deems outside its scope the actual
          definition of the equivalence of the members of the set.
 
    *  The registry policy MUST define the options of a Same Entity Set,
@@ -365,7 +371,7 @@ Table of Contents
          This principle derives directly from the Same Entity Principle.
 
          In the case of IDNs, the LGR tables may be different in each
-         registry but the tables MUST be harmonized to ensure symmetry.
+         registry, but the tables MUST be harmonized to ensure symmetry.
 
       -  The first domain created in a Same Entity Set is designated the
          Primary Domain.
@@ -405,7 +411,7 @@ Table of Contents
       registries in the Same Entity Set of the registry.  This ensures
       that only the same registrar is permitted to register or allocate
       any member of the set in any registry.  Note, this implicit
-      creation only ensures emembership.  In particular, there is no
+      creation only ensures membership.  In particular, there is no
       implied designation of a Primary Domain; the Primary Domain MUST
       be explicitly created.
 
@@ -413,6 +419,20 @@ Table of Contents
 
    In this section, the behavior of each EPP command when Same Entity
    Sets are supported is specified.
+
+   In general, the server decides between same entity aware clients and
+   same entity agnostic clients.  The behaviour and responses of some
+   server responses depend on this distinction.  The sever needs to
+   ensure that same entity agnostic clients can operate normally without
+   accidentally activating any related domains in a same entity set.
+   They still can register a single primary domain in any same entity
+   set as the server will need to ensure all related domains are
+   unavailable to different entities.
+
+   The distinction is done by the server during the EPP login command.
+   Clients that supply this extension are considered to be same entity
+   aware, while clients omitting this extension are considered same
+   entity agnostic.
 
 6.1.  EPP <check> command
 
@@ -428,10 +448,9 @@ Table of Contents
 
    *  MUST indicate 'available = "false"'.
 
-   *  MAY indicate a reason of "Unavailable (except as member of a Same
-      Entity Set)".
+   *  MAY indicate a reason of "Unavailable (in Same Entity Set)".
 
-   When the server receive a <check> command from a same entity aware
+   When the server receives a <check> command from a same entity aware
    client and the target domain is or could be a member of a Same Entity
    Set, if that Same Entity Set has at least one Allocated or Exempted
    member, the server's response:
@@ -439,11 +458,10 @@ Table of Contents
    *  MUST contain an <extension>, which MUST contain a child
       <var:chkData> element.
 
-   *  The <fee:chkData> element MUST contain a <var:cd> element for each
-      object referenced in the client <check> command.
+   *  The <fee:chkData> element MUST contain a <var:cd> (check data)
+      element for each object referenced in the client <check> command.
 
-   *  Each <var:cd> (check data) element MUST contain the following
-      child elements:
+   *  Each <var:cd> element MUST contain the following child elements:
 
       -  A <var:objID> element, which MUST match an element referenced
          in the client <check> command.
@@ -453,8 +471,8 @@ Table of Contents
          with exempted domains as no (unique) Primary Domain exists, in
          which case the <var:primary> element MUST NOT be included.
 
-   *  MAY contain a <var:status> element, which explains in more detail
-      the availability status of the queried domain.
+      -  MAY contain a <var:status> element, which explains in more
+         detail the availability status of the queried domain.
 
    Example <check> response:
 
@@ -528,7 +546,7 @@ Table of Contents
       value is blocked.
 
    *  Exempted: The domain cannot be provisioned because it should be a
-      member of a Same Entity Set but the the set contains Exempted
+      member of a Same Entity Set, but the set contains Exempted
       members.
 
    *  PendingTransfer: The domain cannot be provisioned because it is a
@@ -547,7 +565,7 @@ Table of Contents
    target domain name (contacts, hosts, status values, etc.).
 
    When the server receives an <info> command from a same entity
-   agnostic client the response MUST contain the actual data of the
+   agnostic client, the response MUST contain the actual data of the
    target domain, independent of whether it is a member of a Same Entity
    Set. In addition, if the same entity agnostic registrar is inquiring
    about a domain with a status of Allocatable, the response SHOULD be
@@ -556,13 +574,15 @@ Table of Contents
    When the server receives an <info> command from a same entity aware
    client and the target domain is or could be a member of a Same Entity
    Set, if that Same Entity Set has at least one Allocated or Exempted
-   member, the server's response MUST contain an <extension&gt element,
+   member, the server's response MUST contain an <extension> element,
    which MUST contain a child <var:infData> element with the following
    child elements:
 
    *  A <var:primary> element containing a <var:name> element matching
       the Primary Domain for the Same Entity Set of the target domain,
-      which MAY match the target domain.
+      which MAY match the target domain.  This is not possible for sets
+      with exempted domains as no (unique) Primary Domain exists, in
+      which case the <var:primary> element MUST NOT be included.
 
    *  A <var:related> element containing the list of all the Allocated
       and Exempted members of the Same Entity Set, each in their own
@@ -578,59 +598,14 @@ Table of Contents
 
    *  A <var:primary> element containing <var:name> elements listing
       each allocated Primary Domain for all registries that are members
-      of the Same Entity Set.
+      of the Same Entity Set. This is not possible for sets with
+      exempted domains as no (unique) Primary Domain exists, in which
+      case the <var:primary> element MUST NOT be included.
 
    *  A <var:related> element containing the list of all the Same Entity
       Sets of the target domain with Allocated or Exempted members, each
       in their own <var:name> element, such that each Same Entity Set
       list has its Primary Domain listed first.
-
-   Example <info> response when querying a primary domain name:
-
-S: <?xml version="1.0" encoding="UTF-8"?>
-S: <epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
-S:   <response>
-S:     <result code="1000">
-S:       <msg lang="en-US">Command completed successfully</msg>
-S:     </result>
-S:     <resData>
-S:       <infData xmlns="urn:ietf:params:xml:ns:domain-1.0">
-S:         <name>example.com</name>
-S:         <roid>D123456789</roid>
-S:         <status s="active"/>
-S:         <registrant>abc123</registrant>
-S:         <contact type="tech">ghi789</contact>
-S:         <ns>
-S:           <hostObj>ns1.example.net</hostObj>
-S:           <hostObj>ns2.example.net</hostObj>
-S:         </ns>
-S:         <clID>registrar</clID>
-S:         <crID>registrar</crID>
-S:         <crDate>2010-09-08T07:06:05.0Z</crDate>
-S:         <exDate>2012-09-08T23:59:59.0Z</exDate>
-S:         <authInfo>
-S:           <pw>secret</pw>
-S:         </authInfo>
-S:       </infData>
-S:     </resData>
-S:     <extension>
-S:       <var:infData xmlns:var="urn:ietf:params:xml:ns:epp:variants-1.0">
-S:         <var:primary>
-S:           <var:name>example.com</var:name>
-S:           <var:name>example.comv1</var:name>
-S:           <var:name>example.comv2</var:name>
-S:         </var:primary>
-S:         <var:variant>
-S:           <var:name>examplev1.com</var:name>
-S:           <var:name>examplev2.com</var:name>
-S:         </var:variant>
-S:       </var:infData>
-S:     </extension>
-S:     <trID>
-S:       <svTRID>ZYX-99958</svTRID>
-S:     </trID>
-S:   </response>
-S: </epp>
 
    Example <info> response when querying a primary domain name:
 
@@ -690,22 +665,24 @@ S: </epp>
    Same Entity Set, if that Same Entity Set has exactly one Allocated or
    any number of Exempted members the transfer request is acted upon
    according to the standard.  If the target domain has a status of
-   Exempted, it retains that status.
+   Exempted, it retains that status and no other Exempted members are
+   affected by this transfer.
 
    When the server receives a <transfer> command from a same entity
    agnostic client and the target domain is or could be a member of a
    Same Entity Set, if that Same Entity Set has more than one Allocated
-   member the transfer request MUST be denied using 2305 "Object status
+   member, the transfer request MUST be denied using 2305 "Object status
    prohibits operation".
 
    When the server receives a <transfer> command from a same entity
    aware client and the target domain is or could be a member of a Same
-   Entity Set, the request must include an <extension> element with a
+   Entity Set, if the Same Entity Set has more than one Allocated
+   member, the request must include an <extension> element with a
    <var:primary> element matching the Primary Domain, including if the
-   Primary Domain is the target domain.  If the extension is not present
-   the transfer request MUST be denied using '2003 "Required parameter
-   missing"'.  Note that the <check> or <info> command MAY be used to
-   identify the Primary Domain.
+   Primary Domain is the target domain.  If the extension is not
+   present, the transfer request MUST be denied using '2003 "Required
+   parameter missing"'.  Note that the <check> or <info> command MAY be
+   used to identify the Primary Domain.
 
    A valid transfer request MUST apply to all members of a Same Entity
    Set. If the registry of the target domain is itself a member of a
@@ -728,13 +705,12 @@ S: </epp>
    Allocated domain, the server's response MUST contain an <extension>
    element with the following child elements:
 
-   *  A <var:primary> element matching the Primary Domain for the Same
-      Entity Set of the target domain, which MAY match the target
-      domain.
+   *  A <var:primary> element matching the Primary Domain of each
+      registry's Same Entity Set with at least one Allocated domain; one
+      of those MAY match the target domain.
 
-   *  A list of all the Same Entity Sets of the target domain with
-      Allocated members such that each Same Entity Set list has its
-      Primary Domain listed first.
+   *  A list of all Allocated members of all registry's Same Entity Set
+      of the target domain.
 
    Example <transfer> request when transferring a Same Entity Set:
 
@@ -743,7 +719,7 @@ C: <epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
 C:   <command>
 C:     <transfer op="request">
 C:       <transfer xmlns="urn:ietf:params:xml:ns:domain-1.0">
-C:         <name>example.com</name>
+C:         <name>examplev1.com</name>
 C:         <authInfo>
 C:           <pw>secret</pw>
 C:         </authInfo>
@@ -784,12 +760,12 @@ S:           <var:name>example.com</var:name>
 S:           <var:name>example.comv1</var:name>
 S:           <var:name>example.comv2</var:name>
 S:         </var:primary>
-S:         <var:variant>
+S:         <var:related>
 S:           <var:name>examplev1.com</var:name>
 S:           <var:name>examplev2.com</var:name>
 S:           <var:name>examplev1.comv1</var:name>
 S:           <var:name>examplev1.comv2</var:name>
-S:         </var:variant>
+S:         </var:related>
 S:       </var:infData>
 S:     </extension>
 S:     <trID>
@@ -847,13 +823,12 @@ S: </epp>
       Exempted, the command MUST be rejected and the response MUST be
       the same as if the domain to be created is reserved.
 
-   *  If there are no members of the Same Entity Set either Allocated or
-      Exempted, the <create> MUST proceed according to the EPP standard
-      with the server implicitly reserving all other members of the Same
-      Entity Set such that they MUST NOT be allocated until such time as
-      the client is same entity aware and the client MUST indicate that
-      the target domain is to be extended to be a Primary Domain as
-      described in the <update> command.
+   *  If the target domain does not exist and no other member of the
+      Same Entity Set is Allocated or Exempted, the <create> command
+      MUST proceed according to the EPP standard with the server
+      implicitly noting to itself the existence of all other members of
+      the Same Entity Set and setting their status value as prescribed
+      by registry policy.
 
    When the server receives a <create> command from a same entity aware
    client and the target domain is or could be a member of a Same Entity
@@ -862,7 +837,8 @@ S: </epp>
    *  If the target domain does not exist and any other member of the
       Same Entity Set is Allocated or Exempted, the command MUST be
       rejected and indicate that it is an inappropriate use of the
-      command.
+      command by using 2305 "Object status prohibits operation" (The
+      domain is an Allocatable member).
 
    *  If the target domain does not exist and no other member of the
       Same Entity Set is Allocated or Exempted, the <create> command
@@ -871,7 +847,7 @@ S: </epp>
       the Same Entity Set and setting their status value as prescribed
       by registry policy.
 
-   The EPP <create> command may have five new errors, as described in
+   The EPP <create> command may have seven new errors, as described in
    the <check> section above.
 
    *TODO*: check alignment of the new error codes
@@ -886,31 +862,27 @@ S: </epp>
 
    *  Deactivating an activated domain in an existing Same Entity Set.
 
-   *  Converting an Allocated or Exempted Domain into a Primary Domain
-      and optionally converting other Exempted Domains that are eligible
-      to be in the Same Entity Set of the stated Primary Domain to be
-      activated domains of the Same Entity Set.
-
-   This extended <update> command is not valid for use by a same entity
-   agnostic client.  Any such use by a same entity agnostic client MUST
-   be rejected and indicate it is an inappropriate use of the command.
+   *  Converting an Exempted Domain into a Primary Domain and converting
+      all other Exempted Domains that are eligible to be in the Same
+      Entity Set of the stated Primary Domain to be activated domains of
+      the Same Entity Set.
 
    A same entity agnostic client MUST only use the standard defined
    <update> command and the server MUST only respond as defined by the
    standard.
 
-   The rest of this section specifies behavior when same entity aware
-   servers and same entity aware clients are interacting and describes
-   the three new tasks.
+   The rest of this section specifies behavior when servers and same
+   entity aware clients are interacting and describes the three new
+   tasks.
 
    When the target domain of the update command is any member of a Same
    Entity Set, including the Primary Domain of the Same Entity Set, the
    client MUST include an <extension> element that MUST include at least
    the <var:primary> child element indicating the Primary Domain of the
    corresponding Same Entity Set, including when the target domain is or
-   intended to be the Primary Domain.  The extension MAY include
+   is intended to be the Primary Domain.  The extension MAY include
    additional elements as indicated below to provision a new task.  If
-   the extension is not present the command MUST be rejected and
+   the extension is not present, the command MUST be rejected and
    indicate that a required parameter is missing.
 
    If the Primary Domain and the target domain match, all other elements
@@ -924,7 +896,7 @@ S: </epp>
    If the <var:status> child element is present in the extension, one of
    the following actions MUST be completed as appropriate.
 
-   Example <update> command activating a new variant:
+   Example <update> command activating a new related domain:
 
 C: <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 C: <epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
@@ -959,18 +931,18 @@ C: </epp>
    *  In order to Activate an Allocatable domain, the target domain MUST
       have a status of Allocatable and the extension MUST include the
       <var:status> child element with a value of "allocated".  The
-      server MUST update the status of the target domain and the
+      server MUST update the status of the target domain, and the
       response MUST include the extension element with both the Primary
       Domain indicated and the revised status indicated.
 
    *  In order to deactivate an Allocated domain, the target domain MUST
       have a status of Allocated and the extension MUST include the
       <var:status> child element with a value of "allocatable".  The
-      server MUST update the status of the target domain and the
+      server MUST update the status of the target domain, and the
       response MUST include the extension element with both the Primary
       Domain indicated and the revised status indicated.
 
-   *  In all other cases, if the status element is present the command
+   *  In all other cases, if the status element is present, the command
       MUST be rejected and indicate an invalid parameter is present.
 
    If the <var:status> child element is not present in the extension,
@@ -995,10 +967,10 @@ C: </epp>
    The command MUST contain an <extension> element, which MUST contain a
    <var:update> element.  The <var:update> element MUST contain one
    <var:deactivate> element set to true.  This confirms to the server
-   that the client is not trying to update the content of the variant
+   that the client is not trying to update the content of the related
    domain, but rather deactivate it.
 
-   Example <update> command deactivating an existing variant:
+   Example <update> command deactivating an existing related domain:
 
 C: <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 C: <epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
@@ -1027,12 +999,12 @@ C: </epp>
 
    *  The target domain MUST have the status of Exempted.
 
-   *  If there exists multiple Exempted domains that would ordinarily be
-      members of the Same Entity Set, they MUST all have the same
-      Registrar of Record and it MUST match the update requesting
-      registrar, and the extension MUST include a list of all Exempted
-      domains, including the Primary Domain, that MUST match the list
-      maintained by the registry.
+   *  By definition there must be at least two Exempted domains that
+      would ordinarily be members of the Same Entity Set, they MUST all
+      have the same Registrar of Record, it MUST match the update
+      requesting registrar, and the extension MUST include a list of all
+      Exempted domains, including the new Primary Domain, that MUST
+      match the list maintained by the registry.
 
    If the update command is valid as indicated above, the server MUST
    change the status of the indicated domains from Exempted to
@@ -1040,29 +1012,21 @@ C: </epp>
    include an extension indicating the Primary Domain and the list of
    domains whose status changed from Exempted to Allocated.
 
-   If a previously same entity agnostic client becomes same entity aware
-   and wishes to convert a registered domain to be a Primary Domain of
-   same entity set, the update command from the client MUST be provided
-   as follows.
-
-   *  The target domain of the update command and the Primary Domain in
-      the extension MUST match.
-
-   *  The target domain MUST have the status of registered and MUST have
-      the same Registrar of Record as the update requesting registrar.
-
-   If the update command is valid as indicated above, the server MUST
-   change the status of the indicated domains to Allocated, and MUST
-   indicate it as the Primary Domain.  The response MUST include an
-   extension indicating the Primary Domain.
-
 6.6.  EPP <delete> command
 
    When the server receives a <delete> command from a same entity
-   agnostic client the server MUST respond as defined by the standard.
+   agnostic client and the domain is the single domain the same entity
+   set or all domains in the set are Exempted, the server MUST respond
+   as defined by the standard.  The set is dissolved and all domains are
+   again available for registration.  Note that a registration of any of
+   those domains will again create a same entity set containing the
+   exact same members as before.  Should the to be deleted domain's same
+   entity set contain at least one other related non-Exempted domain,
+   the command MUST be denied using 2305 "Object status prohibits
+   operation".
 
-   The rest of this section specifies behavior when same entity aware
-   servers and same entity aware clients are interacting.
+   The rest of this section specifies behavior when servers and same
+   entity aware clients are interacting.
 
    The <delete> command is extended to REQUIRE the deletion of all
    members of a Same Entity Set if the Primary Domain is deleted.
@@ -1081,8 +1045,11 @@ C: </epp>
    The delete command is extended such that all Allocated members of the
    Same Entity Set defined by the Primary Domain MUST all be deleted at
    once.  If it is not possible for any member of the Same Entity Set to
-   be deleted for any reason, the delete command MUST fail leaving all
-   members of the Same Entity Set intact.
+   be deleted for any reason, the delete command MUST fail, leaving all
+   members of the Same Entity Set intact.  The server policy MAY require
+   the Primary domain to be the only one left in the Same Entity Set,
+   i.e., all other allocated members must have been deactivated using
+   the <update> command first.
 
    If the delete command is successful, the response MUST include the
    extension element which MUST include both an indication of the
@@ -1098,7 +1065,7 @@ C: </epp>
 
 6.8.  EPP <transfer> query command
 
-   Same Entity Sets are transferred as a set and thus the result of a
+   Same Entity Sets are transferred as a set, and thus the result of a
    <transfer> query command is necessarily the same for all domains in a
    set.  Therefore, the result of a <transfer> query command for any
    domain in a Same Entity Set applies to all domains in the set.
@@ -1111,21 +1078,21 @@ C: </epp>
 
    23x1: Change impossible because of a transfer in progress.
 
-   23x2: Change impossible because something is not a variant.
+   23x2: Change impossible because something is not a related domain.
 
    This error code is used when a change presupposes that two domains
-   belong to the same variant group, but the EPP server's implementation
-   disagrees.
+   belong to the same related domain group, but the EPP server's
+   implementation disagrees.
 
    23x3: Change impossible due to invalid primary domain
 
    This error code is used when the primary domain specified in the
-   command is not registered, or is not registered via this registrar.
+   command is not registered or is not registered via this registrar.
 
    23x4: Change impossible due to unspecified primary domain
 
    This error code is used when a command needs to specify a primary
-   domain, and does not.
+   domain and does not.
 
    23x5: Specified domain is exempted
 
@@ -1135,8 +1102,8 @@ C: </epp>
 
    23x6: Specified domain is allocatable, but not by you.
 
-   This result code is used when a domain is a member of a variant set,
-   and the command did not refer to the primary domain.
+   This result code is used when a domain is a member of a related
+   domain set, and the command did not refer to the primary domain.
 
 8.  Acknowledgements
 
@@ -1209,7 +1176,7 @@ Appendix A.  Open issues
 
    Open issue: Check how to insert a DS record in a variant domain.
 
-   Open issue: Can a unicode upgrade cause domains to become exempted?
+   Open issue: Can a Unicode upgrade cause domains to become exempted?
    Yes, I think, and the terminology covers it, but as of now, it's
    difficult for the EPP client to understand the situation.  Extending
    the <info> command would help here, perhaps.

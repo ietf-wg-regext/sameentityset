@@ -15,23 +15,23 @@ whose names are equivalent in a registry-defined way and are tied to a
 single registrant).  The extension supports multiple registries with a
 shared definition of equivalence using a shared central repository. 
     " name="description">
-<meta content="xml2rfc 3.34.0" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="EPP" name="keyword">
 <meta content="draft-ietf-regext-epp-same-entity-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.0
-    Python 3.14.5
-    ConfigArgParse 1.7.5
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.10.0
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.8.2
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-regext-epp-same-entity.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -67,7 +67,6 @@ shared definition of equivalence using a shared central repository.
   src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: italic;
@@ -116,7 +115,6 @@ shared definition of equivalence using a shared central repository.
   src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: normal;
@@ -181,7 +179,6 @@ shared definition of equivalence using a shared central repository.
   font-display: swap;
   src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 }
 
 @font-face {
@@ -1035,7 +1032,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1050,11 +1047,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">Same Entity Set</td>
-<td class="right">July 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Galvin &amp; Bauland</td>
-<td class="center">Expires 8 January 2027</td>
+<td class="center">Expires 7 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1067,12 +1064,12 @@ svg {
 <dd class="internet-draft">draft-ietf-regext-epp-same-entity-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-07-07" class="published">7 July 2026</time>
+<time datetime="2026-12-04" class="published">4 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-01-08">8 January 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-07">7 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1126,7 +1123,7 @@ shared definition of equivalence using a shared central repository.<a href="#sec
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 8 January 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 7 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1271,7 +1268,7 @@ is generally used throughout this document.) A registry specifies a
 policy that is shared with registrars that defines the
 characteristic(s) that make the members of the set equivalent and the
 options that are relevant to the members of the set. This policy and
-the method by which it is shared is outside the scope of this
+the method by which it is shared are outside the scope of this
 specification.<a href="#section-1-3" class="pilcrow">¶</a></p>
 <p id="section-1-4">This document exemplifies the use of three types of options that may
 be specified in the registry policy: prescribed, settable, and linked.
@@ -1375,11 +1372,11 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-terms" class="section-name selfRef">Terms</a>
       </h2>
 <p id="section-3-1">Allocated Member: A domain that has been created in the registry, and
-which is related to an existing Primary Domain according to a registry
-defined policy.<a href="#section-3-1" class="pilcrow">¶</a></p>
+which is related to an existing Primary Domain according to a
+registry-defined policy.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <p id="section-3-2">Allocatable Member: A domain that has not been allocated and exists at
 least conceptually in a Same Entity Set because it is related to the
-aforementioned set's Primary Domain according to a registry defined
+aforementioned set's Primary Domain, according to a registry-defined
 policy.<a href="#section-3-2" class="pilcrow">¶</a></p>
 <p id="section-3-3">Activated Member: An Allocated Member domain that is in the DNS. For
 objects other than domains Activated <span class="bcp14">MAY</span> NOT be relevant.<a href="#section-3-3" class="pilcrow">¶</a></p>
@@ -1387,7 +1384,7 @@ objects other than domains Activated <span class="bcp14">MAY</span> NOT be relev
 disposition value option in relation to the Primary Domain name. This
 is common when a domain is an IDN and the members of a set are created
 according to Label Generation Rules.<a href="#section-3-4" class="pilcrow">¶</a></p>
-<p id="section-3-5">Exempted domain: A preexisting domain that exists as a stand-alone
+<p id="section-3-5">Exempted domain: A preexisting domain that existed as a stand-alone
 domain prior to the introduction of support for this extension and
 would be part of a set if it were created or allocated now. Exempted
 domains may exist with any registrant at any registrar. The exemption
@@ -1447,15 +1444,19 @@ at any time.<a href="#section-4-1" class="pilcrow">¶</a></p>
         <h3 id="name-backwards-compatibility">
 <a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-backwards-compatibility" class="section-name selfRef">Backwards Compatibility</a>
         </h3>
-<p id="section-4.1-1">Support for Same Entity Sets is optional and therefore it is <span class="bcp14">REQUIRED</span>
+<p id="section-4.1-1">Support for Same Entity Sets is optional, and therefore it is <span class="bcp14">REQUIRED</span>
 that a registry supporting Same Entity Sets <span class="bcp14">MUST</span> be backwards
 compatible with a registrar that does not support Same Entity Sets.
 Backwards compatibility is <span class="bcp14">REQUIRED</span> to mean that a registrar will
-receive a response that is fail-safe including when the registrar may
+receive a response that is fail-safe, including when the registrar may
 not be able to fully understand the reason for the rejection.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
 <p id="section-4.1-2">A registry that does not support Same Entity Sets will behave
 according to the EPP standard when interacting with a registrar that
 supports Same Entity Sets.<a href="#section-4.1-2" class="pilcrow">¶</a></p>
+<p id="section-4.1-3">In particular a registrar not using this extension will not
+accidentally be able to allocate a second member within a Same
+Entity set, nor will they be able to transfer-in a set with more
+than one allocated member.<a href="#section-4.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="same-entity-management">
@@ -1510,7 +1511,7 @@ commands with explicit requirements: &lt;transfer&gt; and
 extension and established operational requirements.<a href="#section-5-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-5-2.1">
-          <p id="section-5-2.1.1">The members of a Same Entity Set are defined by registry policy and
+          <p id="section-5-2.1.1">The members of a Same Entity Set are defined by registry policy, and
 that policy must be agreed by both the registry and the registrar. The
 establishment of this policy and the method by which the parties agree
 is outside the scope of this specification. Multiple registries may
@@ -1522,9 +1523,9 @@ themselves be members of a Same Entity Set.<a href="#section-5-2.1.1" class="pil
 have the advantage that there is a relatively formal process for
 defining the eligible members of a set. However, some Latin
 characters with diacritic marks are not considered variants of
-Latin characters without diacritic marks and yet there are
+Latin characters without diacritic marks, and yet there are
 circumstances when it is desirable for them to be considered
-equivalent. As a result this extension presumes the existence of a
+equivalent. As a result, this extension presumes the existence of a
 set and deems outside its scope the actual definition of the
 equivalence of the members of the set.<a href="#section-5-2.1.2.1.1" class="pilcrow">¶</a></p>
 </li>
@@ -1543,7 +1544,7 @@ to each other, i.e., membership in a Same Entity Set is consistent.<a href="#sec
 This principle derives directly from the Same Entity Principle.<a href="#section-5-2.2.2.1.2" class="pilcrow">¶</a></p>
 <p id="section-5-2.2.2.1.3">
 In the case of IDNs, the LGR tables may be different in each
-registry but the tables <span class="bcp14">MUST</span> be harmonized to ensure symmetry.<a href="#section-5-2.2.2.1.3" class="pilcrow">¶</a></p>
+ registry, but the tables <span class="bcp14">MUST</span> be harmonized to ensure symmetry.<a href="#section-5-2.2.2.1.3" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-5-2.2.2.2">
               <p id="section-5-2.2.2.2.1">The first domain created in a Same Entity Set is designated the
@@ -1588,7 +1589,7 @@ Entity Set, the Same Entity Set is implicitly created in all
 registries in the Same Entity Set of the registry. This ensures that
 only the same registrar is permitted to register or allocate any
 member of the set in any registry. Note, this implicit creation only
-ensures emembership. In particular, there is no implied designation
+ensures membership. In particular, there is no implied designation
 of a Primary Domain; the Primary Domain <span class="bcp14">MUST</span> be explicitly created.<a href="#section-5-2.4.2" class="pilcrow">¶</a></p>
 </li>
       </ul>
@@ -1601,6 +1602,18 @@ of a Primary Domain; the Primary Domain <span class="bcp14">MUST</span> be expli
       </h2>
 <p id="section-6-1">In this section, the behavior of each EPP command when Same Entity
 Sets are supported is specified.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-2">In general, the server decides between same entity aware clients and
+same entity agnostic clients. The behaviour and responses of some
+server responses depend on this distinction. The sever needs to
+ensure that same entity agnostic clients can operate normally
+without accidentally activating any related domains in a same entity set.
+They still can register a single primary domain in any same entity set
+as the server will need to ensure all related domains are unavailable
+to different entities.<a href="#section-6-2" class="pilcrow">¶</a></p>
+<p id="section-6-3">The distinction is done by the server during the EPP login command.
+Clients that supply this extension are considered to be same entity
+aware, while clients omitting this extension are considered same
+entity agnostic.<a href="#section-6-3" class="pilcrow">¶</a></p>
 <div id="epp-ltcheckgt-command">
 <section id="section-6.1">
         <h3 id="name-epp-check-command">
@@ -1621,11 +1634,10 @@ Exempted member, the server's response:<a href="#section-6.1-2" class="pilcrow">
             <p id="section-6.1-3.2.1"><span class="bcp14">MUST</span> indicate 'available = "false"'.<a href="#section-6.1-3.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.1-3.3">
-            <p id="section-6.1-3.3.1"><span class="bcp14">MAY</span> indicate a reason of "Unavailable (except as member of a Same
-Entity Set)".<a href="#section-6.1-3.3.1" class="pilcrow">¶</a></p>
+            <p id="section-6.1-3.3.1"><span class="bcp14">MAY</span> indicate a reason of "Unavailable (in Same Entity Set)".<a href="#section-6.1-3.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-6.1-4">When the server receive a &lt;check&gt; command from a same entity
+<p id="section-6.1-4">When the server receives a &lt;check&gt; command from a same entity
 aware client and the target domain is or could be a member of a Same
 Entity Set, if that Same Entity Set has at least one Allocated or
 Exempted member, the server's response:<a href="#section-6.1-4" class="pilcrow">¶</a></p>
@@ -1636,11 +1648,11 @@ Exempted member, the server's response:<a href="#section-6.1-4" class="pilcrow">
 </li>
           <li class="normal" id="section-6.1-5.2">
             <p id="section-6.1-5.2.1">The &lt;fee:chkData&gt; element <span class="bcp14">MUST</span> contain a &lt;var:cd&gt;
-element for each object referenced in the client &lt;check&gt;
-command.<a href="#section-6.1-5.2.1" class="pilcrow">¶</a></p>
+(check data) element for each object referenced in the
+client &lt;check&gt; command.<a href="#section-6.1-5.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.1-5.3">
-            <p id="section-6.1-5.3.1">Each &lt;var:cd&gt; (check data) element <span class="bcp14">MUST</span> contain the following child
+            <p id="section-6.1-5.3.1">Each &lt;var:cd&gt; element <span class="bcp14">MUST</span> contain the following child
 elements:<a href="#section-6.1-5.3.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6.1-5.3.2.1">
@@ -1653,11 +1665,11 @@ Same Entity Set if it is known. This is not possible for sets with
 exempted domains as no (unique) Primary Domain exists, in which
 case the &lt;var:primary&gt; element <span class="bcp14">MUST NOT</span> be included.<a href="#section-6.1-5.3.2.2.1" class="pilcrow">¶</a></p>
 </li>
-            </ul>
+              <li class="normal" id="section-6.1-5.3.2.3">
+                <p id="section-6.1-5.3.2.3.1"><span class="bcp14">MAY</span> contain a &lt;var:status&gt; element, which explains in more
+detail the availability status of the queried domain.<a href="#section-6.1-5.3.2.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-6.1-5.4">
-            <p id="section-6.1-5.4.1"><span class="bcp14">MAY</span> contain a &lt;var:status&gt; element, which explains in more
-detail the availability status of the queried domain.<a href="#section-6.1-5.4.1" class="pilcrow">¶</a></p>
+            </ul>
 </li>
         </ul>
 <p id="section-6.1-6">Example &lt;check&gt; response:<a href="#section-6.1-6" class="pilcrow">¶</a></p>
@@ -1739,7 +1751,7 @@ value is blocked.<a href="#section-6.1-9.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.1-9.5">
             <p id="section-6.1-9.5.1">Exempted: The domain cannot be provisioned because it should be a
-member of a Same Entity Set but the the set contains Exempted members.<a href="#section-6.1-9.5.1" class="pilcrow">¶</a></p>
+member of a Same Entity Set, but the set contains Exempted members.<a href="#section-6.1-9.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.1-9.6">
             <p id="section-6.1-9.6.1">PendingTransfer: The domain cannot be provisioned because it is a
@@ -1764,7 +1776,7 @@ command. There is no change on the client side when using the
 <p id="section-6.2-2">The main part of the response <span class="bcp14">MUST</span> contain the actual data of the target
 domain name (contacts, hosts, status values, etc.).<a href="#section-6.2-2" class="pilcrow">¶</a></p>
 <p id="section-6.2-3">When the server receives an &lt;info&gt; command from a same entity
-agnostic client the response <span class="bcp14">MUST</span> contain the actual data of the
+agnostic client, the response <span class="bcp14">MUST</span> contain the actual data of the
 target domain, independent of whether it is a member of a Same Entity
 Set. In addition, if the same entity agnostic registrar is inquiring
 about a domain with a status of Allocatable, the response <span class="bcp14">SHOULD</span> be
@@ -1773,13 +1785,15 @@ the same as if the client were inquiring about a reserved name.<a href="#section
 aware client and the target domain is or could be a member of a Same
 Entity Set, if that Same Entity Set has at least one Allocated or
 Exempted member, the server's response <span class="bcp14">MUST</span> contain an
-&lt;extension&amp;gt element, which <span class="bcp14">MUST</span> contain a child
+&lt;extension&gt; element, which <span class="bcp14">MUST</span> contain a child
 &lt;var:infData&gt; element with the following child elements:<a href="#section-6.2-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6.2-5.1">
             <p id="section-6.2-5.1.1">A &lt;var:primary&gt; element containing a &lt;var:name&gt; element
 matching the Primary Domain for the Same Entity Set of the target domain,
-which <span class="bcp14">MAY</span> match the target domain.<a href="#section-6.2-5.1.1" class="pilcrow">¶</a></p>
+which <span class="bcp14">MAY</span> match the target domain. This is not possible for sets with
+exempted domains as no (unique) Primary Domain exists, in which
+case the &lt;var:primary&gt; element <span class="bcp14">MUST NOT</span> be included.<a href="#section-6.2-5.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.2-5.2">
             <p id="section-6.2-5.2.1">A &lt;var:related&gt; element containing the list of all the Allocated
@@ -1798,7 +1812,9 @@ or Exempted member, the server's response <span class="bcp14">MUST</span> contai
 <li class="normal" id="section-6.2-7.1">
             <p id="section-6.2-7.1.1">A &lt;var:primary&gt; element containing &lt;var:name&gt; elements
 listing each allocated Primary Domain for all registries that are members
-of the Same Entity Set.<a href="#section-6.2-7.1.1" class="pilcrow">¶</a></p>
+of the Same Entity Set. This is not possible for sets with
+exempted domains as no (unique) Primary Domain exists, in which
+case the &lt;var:primary&gt; element <span class="bcp14">MUST NOT</span> be included.<a href="#section-6.2-7.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.2-7.2">
             <p id="section-6.2-7.2.1">A &lt;var:related&gt; element containing the list of all the Same Entity
@@ -1809,55 +1825,6 @@ Primary Domain listed first.<a href="#section-6.2-7.2.1" class="pilcrow">¶</a><
         </ul>
 <p id="section-6.2-8">Example &lt;info&gt; response when querying a primary domain name:<a href="#section-6.2-8" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-6.2-9">
-<pre>
-S: &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-S: &lt;epp xmlns="urn:ietf:params:xml:ns:epp-1.0"&gt;
-S:   &lt;response&gt;
-S:     &lt;result code="1000"&gt;
-S:       &lt;msg lang="en-US"&gt;Command completed successfully&lt;/msg&gt;
-S:     &lt;/result&gt;
-S:     &lt;resData&gt;
-S:       &lt;infData xmlns="urn:ietf:params:xml:ns:domain-1.0"&gt;
-S:         &lt;name&gt;example.com&lt;/name&gt;
-S:         &lt;roid&gt;D123456789&lt;/roid&gt;
-S:         &lt;status s="active"/&gt;
-S:         &lt;registrant&gt;abc123&lt;/registrant&gt;
-S:         &lt;contact type="tech"&gt;ghi789&lt;/contact&gt;
-S:         &lt;ns&gt;
-S:           &lt;hostObj&gt;ns1.example.net&lt;/hostObj&gt;
-S:           &lt;hostObj&gt;ns2.example.net&lt;/hostObj&gt;
-S:         &lt;/ns&gt;
-S:         &lt;clID&gt;registrar&lt;/clID&gt;
-S:         &lt;crID&gt;registrar&lt;/crID&gt;
-S:         &lt;crDate&gt;2010-09-08T07:06:05.0Z&lt;/crDate&gt;
-S:         &lt;exDate&gt;2012-09-08T23:59:59.0Z&lt;/exDate&gt;
-S:         &lt;authInfo&gt;
-S:           &lt;pw&gt;secret&lt;/pw&gt;
-S:         &lt;/authInfo&gt;
-S:       &lt;/infData&gt;
-S:     &lt;/resData&gt;
-S:     &lt;extension&gt;
-S:       &lt;var:infData xmlns:var="urn:ietf:params:xml:ns:epp:variants-1.0"&gt;
-S:         &lt;var:primary&gt;
-S:           &lt;var:name&gt;example.com&lt;/var:name&gt;
-S:           &lt;var:name&gt;example.comv1&lt;/var:name&gt;
-S:           &lt;var:name&gt;example.comv2&lt;/var:name&gt;
-S:         &lt;/var:primary&gt;
-S:         &lt;var:variant&gt;
-S:           &lt;var:name&gt;examplev1.com&lt;/var:name&gt;
-S:           &lt;var:name&gt;examplev2.com&lt;/var:name&gt;
-S:         &lt;/var:variant&gt;
-S:       &lt;/var:infData&gt;
-S:     &lt;/extension&gt;
-S:     &lt;trID&gt;
-S:       &lt;svTRID&gt;ZYX-99958&lt;/svTRID&gt;
-S:     &lt;/trID&gt;
-S:   &lt;/response&gt;
-S: &lt;/epp&gt;
-</pre><a href="#section-6.2-9" class="pilcrow">¶</a>
-</div>
-<p id="section-6.2-10">Example &lt;info&gt; response when querying a primary domain name:<a href="#section-6.2-10" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-6.2-11">
 <pre>
 S: &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 S: &lt;epp xmlns="urn:ietf:params:xml:ns:epp-1.0"&gt;
@@ -1903,7 +1870,7 @@ S:       &lt;svTRID&gt;ZYX-99958&lt;/svTRID&gt;
 S:     &lt;/trID&gt;
 S:   &lt;/response&gt;
 S: &lt;/epp&gt;
-</pre><a href="#section-6.2-11" class="pilcrow">¶</a>
+</pre><a href="#section-6.2-9" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
@@ -1920,18 +1887,20 @@ agnostic client and the target domain is or could be a member of a
 Same Entity Set, if that Same Entity Set has exactly one Allocated or
 any number of Exempted members the transfer request is acted upon
 according to the standard. If the target domain has a status of Exempted,
-it retains that status.<a href="#section-6.3-2" class="pilcrow">¶</a></p>
+it retains that status and no other Exempted members are affected by
+this transfer.<a href="#section-6.3-2" class="pilcrow">¶</a></p>
 <p id="section-6.3-3">When the server receives a &lt;transfer&gt; command from a same entity
 agnostic client and the target domain is or could be a member of a
 Same Entity Set, if that Same Entity Set has more than one Allocated
-member the transfer request <span class="bcp14">MUST</span> be denied using 2305 "Object
+member, the transfer request <span class="bcp14">MUST</span> be denied using 2305 "Object
 status prohibits operation".<a href="#section-6.3-3" class="pilcrow">¶</a></p>
 <p id="section-6.3-4">When the server receives a &lt;transfer&gt; command from a same entity
 aware client and the target domain is or could be a member of a Same
-Entity Set, the request must include an &lt;extension&gt; element with
+Entity Set, if the Same Entity Set has more than one Allocated member,
+the request must include an &lt;extension&gt; element with
 a &lt;var:primary&gt; element matching the Primary Domain, including
 if the Primary Domain is the target domain. If the extension is not
-present the transfer request <span class="bcp14">MUST</span> be denied using '2003 "Required
+present, the transfer request <span class="bcp14">MUST</span> be denied using '2003 "Required
 parameter missing"'. Note that the &lt;check&gt; or &lt;info&gt;
 command <span class="bcp14">MAY</span> be used to identify the Primary Domain.<a href="#section-6.3-4" class="pilcrow">¶</a></p>
 <p id="section-6.3-5">A valid transfer request <span class="bcp14">MUST</span> apply to all members of a Same Entity
@@ -1957,13 +1926,13 @@ domain, the server's response <span class="bcp14">MUST</span> contain an &lt;ext
 element with the following child elements:<a href="#section-6.3-8" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6.3-9.1">
-            <p id="section-6.3-9.1.1">A &lt;var:primary&gt; element matching the Primary Domain for the
-Same Entity Set of the target domain, which <span class="bcp14">MAY</span> match the target domain.<a href="#section-6.3-9.1.1" class="pilcrow">¶</a></p>
+            <p id="section-6.3-9.1.1">A &lt;var:primary&gt; element matching the Primary Domain of each
+registry's Same Entity Set with at least one Allocated domain; one
+of those <span class="bcp14">MAY</span> match the target domain.<a href="#section-6.3-9.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.3-9.2">
-            <p id="section-6.3-9.2.1">A list of all the Same Entity Sets of the target domain with
-Allocated members such that each Same Entity Set list has
-its Primary Domain listed first.<a href="#section-6.3-9.2.1" class="pilcrow">¶</a></p>
+            <p id="section-6.3-9.2.1">A list of all Allocated members of all registry's Same Entity Set
+of the target domain.<a href="#section-6.3-9.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-6.3-10">Example &lt;transfer&gt; request when transferring a Same Entity Set:<a href="#section-6.3-10" class="pilcrow">¶</a></p>
@@ -1974,7 +1943,7 @@ C: &lt;epp xmlns="urn:ietf:params:xml:ns:epp-1.0"&gt;
 C:   &lt;command&gt;
 C:     &lt;transfer op="request"&gt;
 C:       &lt;transfer xmlns="urn:ietf:params:xml:ns:domain-1.0"&gt;
-C:         &lt;name&gt;example.com&lt;/name&gt;
+C:         &lt;name&gt;examplev1.com&lt;/name&gt;
 C:         &lt;authInfo&gt;
 C:           &lt;pw&gt;secret&lt;/pw&gt;
 C:         &lt;/authInfo&gt;
@@ -2017,12 +1986,12 @@ S:           &lt;var:name&gt;example.com&lt;/var:name&gt;
 S:           &lt;var:name&gt;example.comv1&lt;/var:name&gt;
 S:           &lt;var:name&gt;example.comv2&lt;/var:name&gt;
 S:         &lt;/var:primary&gt;
-S:         &lt;var:variant&gt;
+S:         &lt;var:related&gt;
 S:           &lt;var:name&gt;examplev1.com&lt;/var:name&gt;
 S:           &lt;var:name&gt;examplev2.com&lt;/var:name&gt;
 S:           &lt;var:name&gt;examplev1.comv1&lt;/var:name&gt;
 S:           &lt;var:name&gt;examplev1.comv2&lt;/var:name&gt;
-S:         &lt;/var:variant&gt;
+S:         &lt;/var:related&gt;
 S:       &lt;/var:infData&gt;
 S:     &lt;/extension&gt;
 S:     &lt;trID&gt;
@@ -2087,13 +2056,11 @@ Exempted, the command <span class="bcp14">MUST</span> be rejected and the respon
 same as if the domain to be created is reserved.<a href="#section-6.4-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.4-4.2">
-            <p id="section-6.4-4.2.1">If there are no members of the Same Entity Set either Allocated or
-Exempted, the &lt;create&gt; <span class="bcp14">MUST</span> proceed according to the EPP standard
-with the server implicitly reserving all other members of the Same
-Entity Set such that they <span class="bcp14">MUST NOT</span> be allocated until such time as the
-client is same entity aware and the client <span class="bcp14">MUST</span> indicate that the target
-domain is to be extended to be a Primary Domain as described in the
-&lt;update&gt; command.<a href="#section-6.4-4.2.1" class="pilcrow">¶</a></p>
+            <p id="section-6.4-4.2.1">If the target domain does not exist and no other member of the Same
+Entity Set is Allocated or Exempted, the &lt;create&gt; command <span class="bcp14">MUST</span>
+proceed according to the EPP standard with the server implicitly
+noting to itself the existence of all other members of the Same Entity
+Set and setting their status value as prescribed by registry policy.<a href="#section-6.4-4.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-6.4-5">When the server receives a &lt;create&gt; command from a same entity
@@ -2104,7 +2071,9 @@ appropriate.<a href="#section-6.4-5" class="pilcrow">¶</a></p>
 <li class="normal" id="section-6.4-6.1">
             <p id="section-6.4-6.1.1">If the target domain does not exist and any other member of the
 Same Entity Set is Allocated or Exempted, the command <span class="bcp14">MUST</span> be rejected
-and indicate that it is an inappropriate use of the command.<a href="#section-6.4-6.1.1" class="pilcrow">¶</a></p>
+and indicate that it is an inappropriate use of the command by using
+2305 "Object status prohibits operation" (The domain is an
+Allocatable member).<a href="#section-6.4-6.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.4-6.2">
             <p id="section-6.4-6.2.1">If the target domain does not exist and no other member of the Same
@@ -2114,7 +2083,7 @@ noting to itself the existence of all other members of the Same Entity
 Set and setting their status value as prescribed by registry policy.<a href="#section-6.4-6.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-6.4-7">The EPP &lt;create&gt; command may have five new errors, as described
+<p id="section-6.4-7">The EPP &lt;create&gt; command may have seven new errors, as described
 in the &lt;check&gt; section above.<a href="#section-6.4-7" class="pilcrow">¶</a></p>
 <p id="section-6.4-8"><strong>TODO</strong>: check alignment of the new error codes<a href="#section-6.4-8" class="pilcrow">¶</a></p>
 </section>
@@ -2135,41 +2104,36 @@ Set. It is extended to cover three new tasks:<a href="#section-6.5-1" class="pil
             <p id="section-6.5-2.2.1">Deactivating an activated domain in an existing Same Entity Set.<a href="#section-6.5-2.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.5-2.3">
-            <p id="section-6.5-2.3.1">Converting an Allocated or Exempted Domain into a Primary Domain and
-optionally converting other Exempted Domains that are eligible to be
+            <p id="section-6.5-2.3.1">Converting an Exempted Domain into a Primary Domain and
+converting all other Exempted Domains that are eligible to be
 in the Same Entity Set of the stated Primary Domain to be activated
 domains of the Same Entity Set.<a href="#section-6.5-2.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-6.5-3">This extended &lt;update&gt; command is not valid for use by a same
-entity agnostic client. Any such use by a same entity agnostic client
-<span class="bcp14">MUST</span> be rejected and indicate it is an inappropriate use of the
-command.<a href="#section-6.5-3" class="pilcrow">¶</a></p>
-<p id="section-6.5-4">A same entity agnostic client <span class="bcp14">MUST</span> only use the standard defined
+<p id="section-6.5-3">A same entity agnostic client <span class="bcp14">MUST</span> only use the standard defined
 &lt;update&gt; command and the server <span class="bcp14">MUST</span> only respond as defined by
-the standard.<a href="#section-6.5-4" class="pilcrow">¶</a></p>
-<p id="section-6.5-5">The rest of this section specifies behavior when same entity aware
-servers and same entity aware clients are interacting and describes
-the three new tasks.<a href="#section-6.5-5" class="pilcrow">¶</a></p>
-<p id="section-6.5-6">When the target domain of the update command is any member of a Same
+the standard.<a href="#section-6.5-3" class="pilcrow">¶</a></p>
+<p id="section-6.5-4">The rest of this section specifies behavior when servers and same
+entity aware clients are interacting and describes the three new tasks.<a href="#section-6.5-4" class="pilcrow">¶</a></p>
+<p id="section-6.5-5">When the target domain of the update command is any member of a Same
 Entity Set, including the Primary Domain of the Same Entity Set, the
 client <span class="bcp14">MUST</span> include an &lt;extension&gt; element that <span class="bcp14">MUST</span> include at
 least the &lt;var:primary&gt; child element indicating the Primary
 Domain of the corresponding Same Entity Set, including when the target
-domain is or intended to be the Primary Domain. The extension <span class="bcp14">MAY</span>
+domain is or is intended to be the Primary Domain. The extension <span class="bcp14">MAY</span>
 include additional elements as indicated below to provision a new
-task. If the extension is not present the command <span class="bcp14">MUST</span> be rejected and
-indicate that a required parameter is missing.<a href="#section-6.5-6" class="pilcrow">¶</a></p>
-<p id="section-6.5-7">If the Primary Domain and the target domain match, all other elements
+task. If the extension is not present, the command <span class="bcp14">MUST</span> be rejected and
+indicate that a required parameter is missing.<a href="#section-6.5-5" class="pilcrow">¶</a></p>
+<p id="section-6.5-6">If the Primary Domain and the target domain match, all other elements
 in the extension <span class="bcp14">MUST</span> be ignored and the update command <span class="bcp14">MUST</span> be
 processed as a standard defined update command acting on the Primary
-Domain.<a href="#section-6.5-7" class="pilcrow">¶</a></p>
-<p id="section-6.5-8">The rest of this section specifies behavior when the target domain and
-the Primary Domain indicated in the extension do not match.<a href="#section-6.5-8" class="pilcrow">¶</a></p>
-<p id="section-6.5-9">If the &lt;var:status&gt; child element is present in the extension,
-one of the following actions <span class="bcp14">MUST</span> be completed as appropriate.<a href="#section-6.5-9" class="pilcrow">¶</a></p>
-<p id="section-6.5-10">Example &lt;update&gt; command activating a new variant:<a href="#section-6.5-10" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-6.5-11">
+Domain.<a href="#section-6.5-6" class="pilcrow">¶</a></p>
+<p id="section-6.5-7">The rest of this section specifies behavior when the target domain and
+the Primary Domain indicated in the extension do not match.<a href="#section-6.5-7" class="pilcrow">¶</a></p>
+<p id="section-6.5-8">If the &lt;var:status&gt; child element is present in the extension,
+one of the following actions <span class="bcp14">MUST</span> be completed as appropriate.<a href="#section-6.5-8" class="pilcrow">¶</a></p>
+<p id="section-6.5-9">Example &lt;update&gt; command activating a new related domain:<a href="#section-6.5-9" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-6.5-10">
 <pre>
 C: &lt;?xml version="1.0" encoding="UTF-8" standalone="no"?&gt;
 C: &lt;epp xmlns="urn:ietf:params:xml:ns:epp-1.0"&gt;
@@ -2200,39 +2164,39 @@ C:     &lt;/extension&gt;
 C:     &lt;clTRID&gt;ABC-12345&lt;/clTRID&gt;
 C:   &lt;/command&gt;
 C: &lt;/epp&gt;
-</pre><a href="#section-6.5-11" class="pilcrow">¶</a>
+</pre><a href="#section-6.5-10" class="pilcrow">¶</a>
 </div>
 <ul class="normal">
-<li class="normal" id="section-6.5-12.1">
-            <p id="section-6.5-12.1.1">In order to Activate an Allocatable domain, the target domain <span class="bcp14">MUST</span>
+<li class="normal" id="section-6.5-11.1">
+            <p id="section-6.5-11.1.1">In order to Activate an Allocatable domain, the target domain <span class="bcp14">MUST</span>
 have a status of Allocatable and the extension <span class="bcp14">MUST</span> include the
 &lt;var:status&gt; child element with a value of "allocated". The
-server <span class="bcp14">MUST</span> update the status of the target domain and the response
+server <span class="bcp14">MUST</span> update the status of the target domain, and the response
 <span class="bcp14">MUST</span> include the extension element with both the Primary Domain
-indicated and the revised status indicated.<a href="#section-6.5-12.1.1" class="pilcrow">¶</a></p>
+indicated and the revised status indicated.<a href="#section-6.5-11.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-6.5-12.2">
-            <p id="section-6.5-12.2.1">In order to deactivate an Allocated domain, the target domain <span class="bcp14">MUST</span>
+          <li class="normal" id="section-6.5-11.2">
+            <p id="section-6.5-11.2.1">In order to deactivate an Allocated domain, the target domain <span class="bcp14">MUST</span>
 have a status of Allocated and the extension <span class="bcp14">MUST</span> include the
 &lt;var:status&gt; child element with a value of "allocatable". The
-server <span class="bcp14">MUST</span> update the status of the target domain and the response
+server <span class="bcp14">MUST</span> update the status of the target domain, and the response
 <span class="bcp14">MUST</span> include the extension element with both the Primary Domain
-indicated and the revised status indicated.<a href="#section-6.5-12.2.1" class="pilcrow">¶</a></p>
+indicated and the revised status indicated.<a href="#section-6.5-11.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-6.5-12.3">
-            <p id="section-6.5-12.3.1">In all other cases, if the status element is present the command
-<span class="bcp14">MUST</span> be rejected and indicate an invalid parameter is present.<a href="#section-6.5-12.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-6.5-11.3">
+            <p id="section-6.5-11.3.1">In all other cases, if the status element is present, the command
+<span class="bcp14">MUST</span> be rejected and indicate an invalid parameter is present.<a href="#section-6.5-11.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-6.5-13">If the &lt;var:status&gt; child element is not present in the
+<p id="section-6.5-12">If the &lt;var:status&gt; child element is not present in the
 extension, then all elements other than the Primary Domain indication
 <span class="bcp14">MUST</span> be ignored and the update command <span class="bcp14">MUST</span> be processed according to
-the standard acting on the target domain.<a href="#section-6.5-13" class="pilcrow">¶</a></p>
-<p id="section-6.5-14">Note that depending on registry policy, the target domain may share
+the standard acting on the target domain.<a href="#section-6.5-12" class="pilcrow">¶</a></p>
+<p id="section-6.5-13">Note that depending on registry policy, the target domain may share
 attributes with the Primary Domain, e.g., nameservers. A registry
 policy <span class="bcp14">MAY</span> specify rules or guidelines for the set of elements
-required or permitted for a domain according to the Primary Domain.<a href="#section-6.5-14" class="pilcrow">¶</a></p>
-<p id="section-6.5-15">The EPP domain mapping from <span>[<a href="#RFC3915" class="cite xref">RFC3915</a>]</span> describes the elements that
+required or permitted for a domain according to the Primary Domain.<a href="#section-6.5-13" class="pilcrow">¶</a></p>
+<p id="section-6.5-14">The EPP domain mapping from <span>[<a href="#RFC3915" class="cite xref">RFC3915</a>]</span> describes the elements that
 have to be specified within an &lt;update&gt; command. The requirement
 to provide at least one &lt;domain:add&gt;, &lt;domain:rem&gt;, or
 &lt;domain:chg&gt; element is updated by this extension such that at
@@ -2240,14 +2204,14 @@ least one empty &lt;domain:add&gt;, &lt;domain:rem&gt;, or
 &lt;domain:chg&gt; element <span class="bcp14">MUST</span> be present if this extension is
 specified within an &lt;update&gt; command. This requirement is
 updated to disallow the possibility of modifying a domain object as
-part of the deactivation.<a href="#section-6.5-15" class="pilcrow">¶</a></p>
-<p id="section-6.5-16">The command <span class="bcp14">MUST</span> contain an &lt;extension&gt; element, which <span class="bcp14">MUST</span> contain a
+part of the deactivation.<a href="#section-6.5-14" class="pilcrow">¶</a></p>
+<p id="section-6.5-15">The command <span class="bcp14">MUST</span> contain an &lt;extension&gt; element, which <span class="bcp14">MUST</span> contain a
 &lt;var:update&gt; element. The &lt;var:update&gt; element <span class="bcp14">MUST</span> contain one
 &lt;var:deactivate&gt; element set to true. This confirms to the server
-that the client is not trying to update the content of the variant domain,
-but rather deactivate it.<a href="#section-6.5-16" class="pilcrow">¶</a></p>
-<p id="section-6.5-17">Example &lt;update&gt; command deactivating an existing variant:<a href="#section-6.5-17" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-6.5-18">
+that the client is not trying to update the content of the related domain,
+but rather deactivate it.<a href="#section-6.5-15" class="pilcrow">¶</a></p>
+<p id="section-6.5-16">Example &lt;update&gt; command deactivating an existing related domain:<a href="#section-6.5-16" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-6.5-17">
 <pre>
 C: &lt;?xml version="1.0" encoding="UTF-8" standalone="no"?&gt;
 C: &lt;epp xmlns="urn:ietf:params:xml:ns:epp-1.0"&gt;
@@ -2266,50 +2230,32 @@ C:     &lt;/extension&gt;
 C:     &lt;clTRID&gt;ABC-12345&lt;/clTRID&gt;
 C:   &lt;/command&gt;
 C: &lt;/epp&gt;
-</pre><a href="#section-6.5-18" class="pilcrow">¶</a>
+</pre><a href="#section-6.5-17" class="pilcrow">¶</a>
 </div>
-<p id="section-6.5-19">If a client wishes to convert an Exempted domain into the Primary
+<p id="section-6.5-18">If a client wishes to convert an Exempted domain into the Primary
 Domain of a Same Entity Set, the update command from the client <span class="bcp14">MUST</span> be
-provided as follows.<a href="#section-6.5-19" class="pilcrow">¶</a></p>
+provided as follows.<a href="#section-6.5-18" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-6.5-20.1">
-            <p id="section-6.5-20.1.1">The target domain of the update command and the Primary Domain in
-the extension <span class="bcp14">MUST</span> match.<a href="#section-6.5-20.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.5-19.1">
+            <p id="section-6.5-19.1.1">The target domain of the update command and the Primary Domain in
+the extension <span class="bcp14">MUST</span> match.<a href="#section-6.5-19.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-6.5-20.2">
-            <p id="section-6.5-20.2.1">The target domain <span class="bcp14">MUST</span> have the status of Exempted.<a href="#section-6.5-20.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-6.5-19.2">
+            <p id="section-6.5-19.2.1">The target domain <span class="bcp14">MUST</span> have the status of Exempted.<a href="#section-6.5-19.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-6.5-20.3">
-            <p id="section-6.5-20.3.1">If there exists multiple Exempted domains that would ordinarily be
-members of the Same Entity Set, they <span class="bcp14">MUST</span> all have the same Registrar
-of Record and it <span class="bcp14">MUST</span> match the update requesting registrar, and the
-extension <span class="bcp14">MUST</span> include a list of all Exempted domains, including the
-Primary Domain, that <span class="bcp14">MUST</span> match the list maintained by the registry.<a href="#section-6.5-20.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-6.5-19.3">
+            <p id="section-6.5-19.3.1">By definition there must be at least two Exempted domains that would
+ordinarily be members of the Same Entity Set, they <span class="bcp14">MUST</span> all have the
+same Registrar of Record, it <span class="bcp14">MUST</span> match the update requesting registrar,
+and the extension <span class="bcp14">MUST</span> include a list of all Exempted domains, including
+the new Primary Domain, that <span class="bcp14">MUST</span> match the list maintained by the registry.<a href="#section-6.5-19.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-6.5-21">If the update command is valid as indicated above, the server <span class="bcp14">MUST</span>
+<p id="section-6.5-20">If the update command is valid as indicated above, the server <span class="bcp14">MUST</span>
 change the status of the indicated domains from Exempted to Allocated,
 and <span class="bcp14">MUST</span> indicate the Primary Domain. The response <span class="bcp14">MUST</span> include an
 extension indicating the Primary Domain and the list of domains whose
-status changed from Exempted to Allocated.<a href="#section-6.5-21" class="pilcrow">¶</a></p>
-<p id="section-6.5-22">If a previously same entity agnostic client becomes same entity aware
-and wishes to convert a registered domain to be a Primary Domain of
-same entity set, the update command from the client <span class="bcp14">MUST</span> be provided as
-follows.<a href="#section-6.5-22" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-6.5-23.1">
-            <p id="section-6.5-23.1.1">The target domain of the update command and the Primary Domain in
-the extension <span class="bcp14">MUST</span> match.<a href="#section-6.5-23.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-6.5-23.2">
-            <p id="section-6.5-23.2.1">The target domain <span class="bcp14">MUST</span> have the status of registered and <span class="bcp14">MUST</span> have
-the same Registrar of Record as the update requesting registrar.<a href="#section-6.5-23.2.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-<p id="section-6.5-24">If the update command is valid as indicated above, the server <span class="bcp14">MUST</span>
-change the status of the indicated domains to Allocated, and <span class="bcp14">MUST</span>
-indicate it as the Primary Domain. The response <span class="bcp14">MUST</span> include an
-extension indicating the Primary Domain.<a href="#section-6.5-24" class="pilcrow">¶</a></p>
+status changed from Exempted to Allocated.<a href="#section-6.5-20" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="epp-ltdeletegt-command">
@@ -2318,9 +2264,17 @@ extension indicating the Primary Domain.<a href="#section-6.5-24" class="pilcrow
 <a href="#section-6.6" class="section-number selfRef">6.6. </a><a href="#name-epp-delete-command" class="section-name selfRef">EPP &lt;delete&gt; command</a>
         </h3>
 <p id="section-6.6-1">When the server receives a &lt;delete&gt; command from a same entity
-agnostic client the server <span class="bcp14">MUST</span> respond as defined by the standard.<a href="#section-6.6-1" class="pilcrow">¶</a></p>
-<p id="section-6.6-2">The rest of this section specifies behavior when same entity aware
-servers and same entity aware clients are interacting.<a href="#section-6.6-2" class="pilcrow">¶</a></p>
+agnostic client and the domain is the single domain the same
+entity set or all domains in the set are Exempted, the server <span class="bcp14">MUST</span>
+respond as defined by the standard.
+The set is dissolved and all domains are again available for registration.
+Note that a registration of any of those domains will again create
+a same entity set containing the exact same members as before. Should
+the to be deleted domain's same entity set contain at least one other
+related non-Exempted domain, the command <span class="bcp14">MUST</span> be denied using 2305 "Object
+status prohibits operation".<a href="#section-6.6-1" class="pilcrow">¶</a></p>
+<p id="section-6.6-2">The rest of this section specifies behavior when servers and same
+entity aware clients are interacting.<a href="#section-6.6-2" class="pilcrow">¶</a></p>
 <p id="section-6.6-3">The &lt;delete&gt; command is extended to REQUIRE the deletion of all
 members of a Same Entity Set if the Primary Domain is deleted.<a href="#section-6.6-3" class="pilcrow">¶</a></p>
 <p id="section-6.6-4">A same entity aware client <span class="bcp14">MUST NOT</span> use the &lt;delete&gt; command to
@@ -2335,8 +2289,11 @@ match the target domain name.<a href="#section-6.6-5" class="pilcrow">¶</a></p>
 <p id="section-6.6-6">The delete command is extended such that all Allocated members of the
 Same Entity Set defined by the Primary Domain <span class="bcp14">MUST</span> all be deleted at
 once. If it is not possible for any member of the Same Entity Set to
-be deleted for any reason, the delete command <span class="bcp14">MUST</span> fail leaving all
-members of the Same Entity Set intact.<a href="#section-6.6-6" class="pilcrow">¶</a></p>
+be deleted for any reason, the delete command <span class="bcp14">MUST</span> fail, leaving all
+members of the Same Entity Set intact. The server policy <span class="bcp14">MAY</span> require
+the Primary domain to be the only one left in the Same Entity Set,
+i.e., all other allocated members must have been deactivated using
+the &lt;update&gt; command first.<a href="#section-6.6-6" class="pilcrow">¶</a></p>
 <p id="section-6.6-7">If the delete command is successful, the response <span class="bcp14">MUST</span> include the
 extension element which <span class="bcp14">MUST</span> include both an indication of the Primary
 Domain and the list of all members of the Same Entity Set that were
@@ -2358,7 +2315,7 @@ transferred.<a href="#section-6.7-2" class="pilcrow">¶</a></p>
         <h3 id="name-epp-transfer-query-command">
 <a href="#section-6.8" class="section-number selfRef">6.8. </a><a href="#name-epp-transfer-query-command" class="section-name selfRef">EPP &lt;transfer&gt; query command</a>
         </h3>
-<p id="section-6.8-1">Same Entity Sets are transferred as a set and thus the result of a
+<p id="section-6.8-1">Same Entity Sets are transferred as a set, and thus the result of a
 &lt;transfer&gt; query command is necessarily the same for all domains
 in a set. Therefore, the result of a &lt;transfer&gt; query command
 for any domain in a Same Entity Set applies to all domains in the
@@ -2375,23 +2332,23 @@ set.<a href="#section-6.8-1" class="pilcrow">¶</a></p>
       </h2>
 <p id="section-7-1">The following additional result codes are defined:<a href="#section-7-1" class="pilcrow">¶</a></p>
 <p id="section-7-2">23x1: Change impossible because of a transfer in progress.<a href="#section-7-2" class="pilcrow">¶</a></p>
-<p id="section-7-3">23x2: Change impossible because something is not a variant.<a href="#section-7-3" class="pilcrow">¶</a></p>
+<p id="section-7-3">23x2: Change impossible because something is not a related domain.<a href="#section-7-3" class="pilcrow">¶</a></p>
 <p id="section-7-4">This error code is used when a change presupposes that two domains
-belong to the same variant group, but the EPP server's implementation
-disagrees.<a href="#section-7-4" class="pilcrow">¶</a></p>
+belong to the same related domain group, but the EPP server's
+implementation disagrees.<a href="#section-7-4" class="pilcrow">¶</a></p>
 <p id="section-7-5">23x3: Change impossible due to invalid primary domain<a href="#section-7-5" class="pilcrow">¶</a></p>
 <p id="section-7-6">This error code is used when the primary domain specified in the
-command is not registered, or is not registered via this registrar.<a href="#section-7-6" class="pilcrow">¶</a></p>
+command is not registered or is not registered via this registrar.<a href="#section-7-6" class="pilcrow">¶</a></p>
 <p id="section-7-7">23x4: Change impossible due to unspecified primary domain<a href="#section-7-7" class="pilcrow">¶</a></p>
 <p id="section-7-8">This error code is used when a command needs to specify a primary
-domain, and does not.<a href="#section-7-8" class="pilcrow">¶</a></p>
+domain and does not.<a href="#section-7-8" class="pilcrow">¶</a></p>
 <p id="section-7-9">23x5: Specified domain is exempted<a href="#section-7-9" class="pilcrow">¶</a></p>
 <p id="section-7-10">This error code is used when a domain specifies a primary domain, and
 the change is impossible because the specified domain is exempted
 instead.<a href="#section-7-10" class="pilcrow">¶</a></p>
 <p id="section-7-11">23x6: Specified domain is allocatable, but not by you.<a href="#section-7-11" class="pilcrow">¶</a></p>
-<p id="section-7-12">This result code is used when a domain is a member of a variant set,
-and the command did not refer to the primary domain.<a href="#section-7-12" class="pilcrow">¶</a></p>
+<p id="section-7-12">This result code is used when a domain is a member of a related
+domain set, and the command did not refer to the primary domain.<a href="#section-7-12" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="acknowledgements">
@@ -2491,7 +2448,7 @@ outside EPP, EPP merely describes them. In Italian, caffe and caffè
 are variants of the same thing, it's not clear that linking them in a
 protocol affects security in any way.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
 <p id="appendix-A-3">Open issue: Check how to insert a DS record in a variant domain.<a href="#appendix-A-3" class="pilcrow">¶</a></p>
-<p id="appendix-A-4">Open issue: Can a unicode upgrade cause domains to become
+<p id="appendix-A-4">Open issue: Can a Unicode upgrade cause domains to become
 exempted?  Yes, I think, and the terminology covers it, but as of
 now, it's difficult for the EPP client to understand the situation.
 Extending the &lt;info&gt; command would help here, perhaps.<a href="#appendix-A-4" class="pilcrow">¶</a></p>
